@@ -47,7 +47,7 @@ end;
 $$;
 
 revoke all on function public.process_report(uuid, text, text) from public;
-grant execute on function public.process_report(uuid, text, text) to authenticated;
+grant execute on function public.process_report(uuid, text, text) to authenticated, service_role;
 
 -- Roles must not be editable from the browser, otherwise any user could
 -- promote themselves to admin. Role changes stay in the SQL Editor or a

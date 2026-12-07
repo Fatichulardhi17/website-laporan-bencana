@@ -267,7 +267,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.process_report(UUID, TEXT, TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.process_report(UUID, TEXT, TEXT) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.process_report(UUID, TEXT, TEXT) TO authenticated, service_role;
 
 -- Role changes are not writable from the browser
 REVOKE UPDATE ON TABLE public.profiles FROM authenticated, anon;
